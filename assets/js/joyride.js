@@ -28,7 +28,7 @@ const TOOLS = [
   ['Premiere Pro','#4338CA','Pr','case study and demo videos.'],['After Effects','#6D28D9','Ae','motion specs and launch videos.'],['HTML & CSS','#BE123C','Hc','enough to build what I design.'],['AI Assistants','#3F3F46','AI','synthesis, variants and first drafts. Judgement stays mine.']
 ];
 const GAUGES = [
-  {n:'Years designing', max:10, v:4.5, unit:'yrs', step:1, dec:1},
+  {n:'Years designing', max:10, v:4+10/12, label:'4.10', unit:'+ yrs', step:1, dec:1},
   {n:'Screens shipped', max:6000, v:5000, unit:'+', step:1000},
   {n:'Paying customers (Accessly)', max:2500, v:2000, unit:'+', step:500}
 ];
@@ -276,7 +276,7 @@ $('#gauges').innerHTML = GAUGES.map((g,gi) => { let ticks = '';
   const majors = g.max/g.step; for (let k=0;k<=majors*5;k++){ const a = -120 + k/(majors*5)*240, maj = k%5 === 0, [x0,y0] = polar(100,108,maj ? 66 : 70,a), [x1,y1] = polar(100,108,78,a);
     ticks += `<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="${a > 72 ? '#FF4D3D' : '#C9CED8'}" stroke-width="${maj ? 2.4 : 1.2}" opacity="${maj ? 1 : .55}"/>`;
     if (maj){ const [tx,ty] = polar(100,108,54,a); ticks += `<text x="${tx.toFixed(1)}" y="${(ty+4).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#A6AEC0">${+(k/5*g.step).toFixed(1)}</text>`; } }
-  return `<div class="g3 rv" style="transition-delay:${gi*.1}s"><svg viewBox="0 0 200 140" aria-label="${g.n}: ${g.v}${g.unit}">
+  return `<div class="g3 rv" style="transition-delay:${gi*.1}s"><svg viewBox="0 0 200 140" aria-label="${g.n}: ${g.label || g.v}${g.unit}">
     <path d="${arcD(100,108,86,-120,120)}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="5" stroke-linecap="round"/>
     <path d="${arcD(100,108,86,72,120)}" fill="none" stroke="#FF4D3D" stroke-width="5" stroke-linecap="round" opacity=".7"/>${ticks}
     <g class="ndl" transform="rotate(-120 100 108)"><path d="M98 112L100 34L102 112Z" fill="#FF4D3D"/></g><circle cx="100" cy="108" r="8" fill="#F3EFE6"/><circle cx="100" cy="108" r="3" fill="#141821"/></svg>
@@ -286,7 +286,7 @@ $$('.g3').forEach((el,gi) => { io.observe(el); const g = GAUGES[gi], ndl = $('.n
       if (s < .7){ const e = 1 - Math.pow(1 - s/.7, 3); v = g.max*e; } else { const u = s - .7; v = g.v + (g.max - g.v)*Math.exp(-4.2*u)*Math.cos(9*u); }
       if (RM) v = g.v;
       ndl.setAttribute('transform', `rotate(${(-120 + clamp(v/g.max,0,1.02)*240).toFixed(2)} 100 108)`); rd.textContent = g.dec ? Math.max(0,v).toFixed(1) : Math.round(Math.max(0,v));
-      if (s < 2.4 && !RM) requestAnimationFrame(f); else { ndl.setAttribute('transform', `rotate(${(-120 + g.v/g.max*240).toFixed(2)} 100 108)`); rd.textContent = g.dec ? g.v.toFixed(1) : g.v; } };
+      if (s < 2.4 && !RM) requestAnimationFrame(f); else { ndl.setAttribute('transform', `rotate(${(-120 + g.v/g.max*240).toFixed(2)} 100 108)`); rd.textContent = g.label || g.v; } };
     requestAnimationFrame(f); }, .5); });
 
 /* ============ GARAGE ============ */
