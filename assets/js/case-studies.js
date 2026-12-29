@@ -2,7 +2,9 @@
    and a list of sections. Section types: text, image, gallery, beforeafter, metrics,
    process, quote, list, decision, link, video, embed. Image sections can carry `notes` (numbered pins on the
    screenshot: x/y in % of the image, side l|r|t|b|c places the pin
-   left of, right of, above, below, or centred on that point). Images live in assets/img/. */
+   left of, right of, above, below, or centred on that point). Images live in assets/img/.
+   `alt` says what an image shows, for people who can't see it; don't repeat the caption there.
+   Before/after sections use `beforeAlt` and `afterAlt`. */
 window.CASE_STUDIES = {
  "version": 3,
  "projects": [
@@ -93,7 +95,7 @@ window.CASE_STUDIES = {
      "src": "assets/img/acs-report-v2.webp",
      "caption": "Report: four views of the same data. Overall, Issue, Code and List.",
      "size": "normal",
-     "alt": "Report: four views of the same data. Overall, Issue, Code and List.",
+     "alt": "Project Report in the Issue view: a table grouped by issue type, such as “Verify if heading is required (4 instances)”, with ID, page, element, type, status and success criteria columns.",
      "notes": [
       {
        "x": 37.5,
@@ -122,7 +124,7 @@ window.CASE_STUDIES = {
      "src": "assets/img/acs-issue-detail-v2.webp",
      "caption": "Issue Detail: one instance, everything needed to judge it.",
      "size": "normal",
-     "alt": "Issue Detail: one instance, everything needed to judge it.",
+     "alt": "Issue Detail for Sample-01: steps to reproduce, actual result, recommendation, existing code and a Generate Code button on the left; the screenshot, its alt text and comments on the right.",
      "notes": [
       {
        "x": 33.6,
@@ -151,7 +153,7 @@ window.CASE_STUDIES = {
      "src": "assets/img/acs-create-issue-v2.webp",
      "caption": "Create Issue: one issue, full page, five required fields.",
      "size": "normal",
-     "alt": "Create Issue: one issue, full page, five required fields.",
+     "alt": "Create Issue as a full page: element, issue type, page, steps, browsers, results and code on the left, an uploaded screenshot with its alt text on the right, and success criteria, level and severity along the bottom.",
      "notes": [
       {
        "x": 13.4,
@@ -180,7 +182,7 @@ window.CASE_STUDIES = {
      "src": "assets/img/acs-logs.webp",
      "caption": "Logs: the audit trail Excel never had.",
      "size": "normal",
-     "alt": "Logs: the audit trail Excel never had.",
+     "alt": "Activity Logs: a dated list of changes, for example “Rohan Das changed status from QA Needed to Regression of issue GLB-101”, with search and a Last 7 Days filter.",
      "notes": [
       {
        "x": 7,
@@ -203,7 +205,7 @@ window.CASE_STUDIES = {
      "src": "assets/img/acs-score.webp",
      "caption": "Score: two gauges, each with its meaning written out.",
      "size": "normal",
-     "alt": "Score: two gauges, each with its meaning written out.",
+     "alt": "Score tab with six widgets, including a Defect Score gauge reading 80.30% (Very High Risk), a Conformance Score gauge reading 71.05% (Good), and patterned charts by severity, conformance level and WCAG principle.",
      "notes": [
       {
        "x": 42.5,
@@ -232,7 +234,7 @@ window.CASE_STUDIES = {
      "src": "assets/img/acs-timesheet.webp",
      "caption": "Timesheet: filled by the Production toggle.",
      "size": "normal",
-     "alt": "Timesheet: filled by the Production toggle.",
+     "alt": "Timesheet overview: off-production, training and meeting totals above a daily table of hours per project, split into testing, report, QA, PM and documentation.",
      "notes": [
       {
        "x": 77.8,
@@ -269,6 +271,8 @@ window.CASE_STUDIES = {
      "heading": "",
      "before": "assets/img/acs-create-issue-v1.webp",
      "after": "assets/img/acs-create-issue-v2.webp",
+     "beforeAlt": "Version 1: Create Issue in a modal with two columns of fields, “1 of 1 issue” navigation, and Create and Add New buttons.",
+     "afterAlt": "Version 2: Create Issue as a full page, the form on the left and the screenshot on the right.",
      "beforeLabel": "V1 · batch modal",
      "afterLabel": "V2 · full page",
      "caption": "Drag to compare. V1 queued issues in a modal; V2 logs one issue on a full page, same layout as Issue Detail."
@@ -288,6 +292,8 @@ window.CASE_STUDIES = {
      "heading": "",
      "before": "assets/img/acs-report-v1.webp",
      "after": "assets/img/acs-report-v2.webp",
+     "beforeAlt": "Version 1: one report table with a screenshot in every row.",
+     "afterAlt": "Version 2: a compact table in the Issue view, with Overall, List, Issue and Code views above it.",
      "beforeLabel": "V1 · one table",
      "afterLabel": "V2 · four views",
      "caption": ""
@@ -317,6 +323,8 @@ window.CASE_STUDIES = {
      "heading": "",
      "before": "assets/img/acs-dashboard-chart.webp",
      "after": "assets/img/acs-dashboard-table.webp",
+     "beforeAlt": "Project dashboard in Chart view: KPI cards above nine widgets of patterned pie, bar, donut and area charts.",
+     "afterAlt": "The same dashboard in Table view: each widget shows its numbers in a sortable table.",
      "beforeLabel": "Chart view",
      "afterLabel": "Table view",
      "caption": "The same numbers, as patterned charts and as sortable, screen-reader friendly tables."
@@ -397,13 +405,15 @@ window.CASE_STUDIES = {
      "src": "assets/img/acs-wireframes.webp",
      "caption": "Wireframes, recreated. The sticky notes were the open questions, like “chart or table toggle per widget?”",
      "size": "full",
-     "alt": "Wireframes, recreated. The sticky notes were the open questions, like “chart or table toggle per widget?”"
+     "alt": "Ten hand-drawn wireframes with sticky notes: project dashboard, dashboard table view, projects list, issue report, issue details, create issue empty and filled, activity logs, timesheet and profile settings."
     },
     {
      "type": "beforeafter",
      "heading": "Issue Detail: accordions → one instance at a time",
      "before": "assets/img/acs-issue-detail-v1.webp",
      "after": "assets/img/acs-issue-detail-v2.webp",
+     "beforeAlt": "Version 1: instances stacked as accordions beside one shared screenshot and an activity log.",
+     "afterAlt": "Version 2: a single instance with its own screenshot, and “1 of 4 issues” navigation.",
      "beforeLabel": "V1 · accordions",
      "afterLabel": "V2 · one instance",
      "caption": "V1 stacked 10–20 instances in accordions and testers couldn’t tell which screenshot belonged to which. V2 shows one instance with “1 of 4” navigation."
@@ -413,6 +423,8 @@ window.CASE_STUDIES = {
      "heading": "Projects: a plain table → a place to start",
      "before": "assets/img/acs-projects-v1.webp",
      "after": "assets/img/acs-projects-v2.webp",
+     "beforeAlt": "Internal version: a plain table of projects with delivery date, number of issues, conformance score and defect score.",
+     "afterAlt": "Client version: recent projects as cards, a large Create Project card, and links to install the browser extension.",
      "beforeLabel": "Internal table",
      "afterLabel": "Client version",
      "caption": "Clients arrive alone, so Recent Projects sits on top and Create Project is the obvious first action."
@@ -422,6 +434,8 @@ window.CASE_STUDIES = {
      "heading": "Settings: one form → rules written on screen",
      "before": "assets/img/acs-profile-v1.webp",
      "after": "assets/img/acs-profile-v2.webp",
+     "beforeAlt": "Edit Profile: a picture, full name, email and password fields, and an Update button.",
+     "afterAlt": "Full settings: a side menu of eight sections, and a profile form that states the file size and formats allowed and marks mandatory fields.",
      "beforeLabel": "Edit Profile",
      "afterLabel": "Full settings",
      "caption": ""
@@ -533,7 +547,7 @@ window.CASE_STUDIES = {
      "src": "assets/img/ext-home.webp",
      "caption": "Test: the whole page, or one element picked from the Elements panel.",
      "size": "normal",
-     "alt": "Test: the whole page, or one element picked from the Elements panel.",
+     "alt": "DevTools open under a shop website, with an Accessly tab: element type and guideline menus, a Test Page button, and an option to test one selected element.",
      "notes": [
       {
        "x": 51.2,
@@ -562,7 +576,7 @@ window.CASE_STUDIES = {
      "src": "assets/img/ext-overview.webp",
      "caption": "Overview: fails and validations, split by WCAG level.",
      "size": "normal",
-     "alt": "Overview: fails and validations, split by WCAG level.",
+     "alt": "Overview: a Fail card with 10 issue types and 40 issues, a Validate card with 15 issue types and 55 issues, and a table of results by Level A and Level AA.",
      "notes": [
       {
        "x": 26,
@@ -597,7 +611,7 @@ window.CASE_STUDIES = {
      "src": "assets/img/ext-fail.webp",
      "caption": "Fail: grouped by issue type, severity on every group.",
      "size": "normal",
-     "alt": "Fail: grouped by issue type, severity on every group.",
+     "alt": "Fail tab: issues in a table, grouped by type and tagged Blocker, Critical or Major, with IDs, attributes, success criteria and an Export button.",
      "notes": [
       {
        "x": 30,
@@ -632,7 +646,7 @@ window.CASE_STUDIES = {
      "src": "assets/img/ext-validate.webp",
      "caption": "Validate: checks phrased as what to verify.",
      "size": "normal",
-     "alt": "Validate: checks phrased as what to verify.",
+     "alt": "Validate tab in DevTools: checks such as “Verify if page title is descriptive”, grouped by WCAG level and tagged by severity.",
      "notes": [
       {
        "x": 64.8,
@@ -687,7 +701,7 @@ window.CASE_STUDIES = {
      "src": "assets/img/ext-contrast.webp",
      "caption": "Contrast Checker: ratio, with AA and AAA results.",
      "size": "normal",
-     "alt": "Contrast Checker: ratio, with AA and AAA results.",
+     "alt": "Contrast Checker: foreground and background colour pickers with eyedroppers, a text preview, and the ratio with AA and AAA results for standard text, large text and non-text.",
      "notes": [
       {
        "x": 74.1,
@@ -732,7 +746,7 @@ window.CASE_STUDIES = {
      "src": "assets/img/ext-dashboard.webp",
      "caption": "Dashboard: every scan, logged.",
      "size": "normal",
-     "alt": "Dashboard: every scan, logged.",
+     "alt": "Extension dashboard: 1,024 all-time scans, 359 this month and a daily average of 15, above a table of scans with URL, element, date, fails, validates and total issues.",
      "notes": [
       {
        "x": 23.7,
@@ -768,7 +782,9 @@ window.CASE_STUDIES = {
      "type": "beforeafter",
      "heading": "",
      "before": "assets/img/ext-v1-sidepanel.webp",
-     "after": "assets/img/ext-devtools-full.webp",
+     "after": "assets/img/ext-home.webp",
+     "beforeAlt": "Version 1: a side panel covers the right of the website, with a Test Website button.",
+     "afterAlt": "Version 2: the website keeps its full width, with Accessly in a DevTools tab below it.",
      "beforeLabel": "v1 · side panel",
      "afterLabel": "v2 · DevTools tab",
      "caption": "Drag to compare. The side panel squeezed the page it was testing; DevTools leaves it at full width."
@@ -788,6 +804,8 @@ window.CASE_STUDIES = {
      "heading": "",
      "before": "assets/img/ext-v1-results.webp",
      "after": "assets/img/ext-validate.webp",
+     "beforeAlt": "Version 1: results in a side panel over the page, under Fail, Manual, Pass and BP tabs.",
+     "afterAlt": "Version 2: the Validate tab in DevTools, with checks written as instructions.",
      "beforeLabel": "v1 · Fail, Manual, Pass, BP",
      "afterLabel": "v2 · Validate",
      "caption": ""
@@ -809,7 +827,7 @@ window.CASE_STUDIES = {
      "src": "assets/img/ext-spell-check.webp",
      "caption": "Spell Check: Beta, with Ignore and Add to Dictionary.",
      "size": "normal",
-     "alt": "Spell Check: Beta, with Ignore and Add to Dictionary."
+     "alt": "Spell Check report: the word “ESLint” flagged with suggestions and the places it appears, Ignore and Add to Dictionary buttons, and groups for capitalization and repeated words."
     },
     {
      "type": "decision",
@@ -828,7 +846,7 @@ window.CASE_STUDIES = {
      "src": "assets/img/ext-contrast-suggest.webp",
      "caption": "Colour suggestions: passing colours, built into the checker.",
      "size": "normal",
-     "alt": "Colour suggestions: passing colours, built into the checker."
+     "alt": "Color Suggestions: minimum ratio options of 3:1, 4.5:1 and 7:1, above two columns of passing foreground and background colours, each with its hex code and ratio."
     },
     {
      "type": "decision",
@@ -902,6 +920,8 @@ window.CASE_STUDIES = {
      "heading": "Bookmarklets: inside the panel → in the toolbar",
      "before": "assets/img/ext-v1-bookmarklets.webp",
      "after": "assets/img/ext-popup.webp",
+     "beforeAlt": "Version 1: a Bookmarklets menu inside the results panel, listing Tab Order, Headings, List, Landmark, Alt Text, Links and Form.",
+     "afterAlt": "Version 2: a toolbar popup with a Bookmarklets menu and steps for testing the page in DevTools.",
      "beforeLabel": "v1 · inside the panel",
      "afterLabel": "v2 · toolbar popup",
      "caption": "Bookmarklets draw on the page, not on code, so they moved to the toolbar popup instead of needing DevTools open."
@@ -913,7 +933,7 @@ window.CASE_STUDIES = {
      "src": "assets/img/ext-structure.webp",
      "caption": "Structure: landmarks and headings as an outline.",
      "size": "normal",
-     "alt": "Structure: landmarks and headings as an outline."
+     "alt": "Page Structure tab: landmarks such as banner and main as coloured bands, with the headings nested under them as h1, h2 and h3 chips."
     },
     {
      "type": "text",
@@ -1001,7 +1021,7 @@ window.CASE_STUDIES = {
      "src": "assets/img/lens-lifecycle.webp",
      "caption": "Where our tools existed. Development and after launch were covered; design wasn’t.",
      "size": "full",
-     "alt": "Where our tools existed. Development and after launch were covered; design wasn’t."
+     "alt": "Product lifecycle in three stages, from cheapest to most expensive to fix. Design is marked “No tool”. Development is covered by VS Code, Xcode, WordPress and Shopify plugins. After launch is covered by more than ten audit, testing and monitoring products."
     },
     {
      "type": "list",
@@ -1037,7 +1057,7 @@ window.CASE_STUDIES = {
      "src": "assets/img/lens-start.webp",
      "caption": "One button, already named after the frame.",
      "size": "panel",
-     "alt": "One button, already named after the frame.",
+     "alt": "Accessly Lens start screen: Audit, Annotate, Screen reader and Vision tabs, and a “Run audit on Sign up — Mobile” button.",
      "notes": [
       {
        "x": 16,
@@ -1060,7 +1080,7 @@ window.CASE_STUDIES = {
      "src": "assets/img/lens-results.webp",
      "caption": "Open cards, filtered by chips. Every fix lives in its card.",
      "size": "panel",
-     "alt": "Open cards, filtered by chips. Every fix lives in its card.",
+     "alt": "Audit results: 20 issues, 11 must fix. Filter chips for contrast, text, images, tap targets, components, forms and structure, then issue cards, each with a field and button to fix it.",
      "notes": [
       {
        "x": 37.5,
@@ -1089,7 +1109,7 @@ window.CASE_STUDIES = {
      "src": "assets/img/lens-contrast.webp",
      "caption": "Fix with your colours: 2.56:1 → 7.7:1 using the file’s own Secondary style.",
      "size": "panel",
-     "alt": "Fix with your colours: 2.56:1 → 7.7:1 using the file’s own Secondary style.",
+     "alt": "A contrast issue on the Subtitle layer: 2.56:1, needs 4.5:1. Three replacement colours with their ratios, Secondary at 7.7:1 tagged Best match, each with an Apply button.",
      "notes": [
       {
        "x": 49.2,
@@ -1118,7 +1138,7 @@ window.CASE_STUDIES = {
      "src": "assets/img/lens-annotate.webp",
      "caption": "Annotate: the panel asks only what fits the selected layer.",
      "size": "panel",
-     "alt": "Annotate: the panel asks only what fits the selected layer.",
+     "alt": "Annotate tab for a 20×20 close button: two warnings, its 1.64:1 contrast, and fields for element type, screen reader name, tab order and a note for developers.",
      "notes": [
       {
        "x": 63.5,
@@ -1147,7 +1167,7 @@ window.CASE_STUDIES = {
      "src": "assets/img/lens-screenreader.webp",
      "caption": "Hearing the design: 15 stops, 3 things a blind user would miss.",
      "size": "panel",
-     "alt": "Hearing the design: 15 stops, 3 things a blind user would miss.",
+     "alt": "Screen reader tab: play controls, a warning about 3 things a blind user would miss, and a numbered list of what is announced, such as “Create your account, heading level 1”.",
      "notes": [
       {
        "x": 51.2,
@@ -1176,7 +1196,7 @@ window.CASE_STUDIES = {
      "src": "assets/img/lens-vision.webp",
      "caption": "Vision: deuteranopia, “about 1 in 12 men”.",
      "size": "panel",
-     "alt": "Vision: deuteranopia, “about 1 in 12 men”.",
+     "alt": "Vision tab: a red-green (deuteranopia) preview of the sign-up screen, with options to add it to the canvas, save a PNG or compare all types.",
      "notes": [
       {
        "x": 42.7,
@@ -1215,7 +1235,7 @@ window.CASE_STUDIES = {
      "src": "assets/img/lens-structure.webp",
      "caption": "13 tabs → 5 categories → 3 tabs → 4 tabs, and why each one gave way.",
      "size": "full",
-     "alt": "13 tabs → 5 categories → 3 tabs → 4 tabs, and why each one gave way."
+     "alt": "Four sketches of the plugin’s structure: v1 with 13 tabs, v2 with 5 categories, v3 with 3 tabs and nested lists, and v4 with 4 tabs and fixes inside each card."
     },
     {
      "type": "decision",
@@ -1886,5 +1906,35 @@ window.CASE_STUDIES = {
    }
   ]
  }
- ]
+ ],
+ /* Width and height of every image, so the page keeps its shape while they load. When you add or resize an image, add its size here. */
+ "sizes": {
+  "a11y-annotated-form.webp": [1824, 948], "a11y-annotated-input.webp": [1434, 736], "a11y-button.webp": [1172, 2432],
+  "a11y-colors-purple.webp": [1400, 2272], "a11y-cover.webp": [1586, 992], "a11y-form-states.webp": [1088, 2656], "a11y-icons.webp": [580, 1156],
+  "a11y-input.webp": [3728, 512], "a11y-select-annotated.webp": [962, 1597], "a11y-select.webp": [2000, 605], "a11y-shot.webp": [1600, 1000],
+  "a11y-spacing.webp": [660, 980], "a11y-top-navbar.webp": [1480, 210], "a11y-type-dark.webp": [1444, 2776], "a11y-type-light.webp": [1444, 2776],
+  "acs-compare.webp": [1800, 1125], "acs-cover.webp": [1586, 992], "acs-create-issue-v1.webp": [1800, 1125],
+  "acs-create-issue-v2.webp": [1800, 1125], "acs-dashboard-chart.webp": [1800, 1540], "acs-dashboard-table.webp": [1800, 1540],
+  "acs-excel-client.webp": [2600, 849], "acs-excel-internal.webp": [2600, 698], "acs-issue-detail-v1.webp": [1800, 1125],
+  "acs-issue-detail-v2.webp": [1800, 1125], "acs-jira.webp": [1800, 1180], "acs-logs.webp": [1800, 1125], "acs-pages.webp": [1800, 1125],
+  "acs-profile-v1.webp": [1800, 1125], "acs-profile-v2.webp": [1800, 1155], "acs-projects-v1.webp": [1800, 1125],
+  "acs-projects-v2.webp": [1800, 1220], "acs-report-v1.webp": [1800, 1125], "acs-report-v2.webp": [1800, 1125], "acs-score.webp": [1800, 1125],
+  "acs-shot.webp": [1600, 1000], "acs-standards.webp": [1800, 1125], "acs-timesheet.webp": [1800, 1125], "acs-wireframes.webp": [2000, 1125],
+  "ext-contrast-suggest.webp": [1440, 1226], "ext-contrast.webp": [1440, 1226], "ext-cover.webp": [1586, 992],
+  "ext-create-issue-filled.webp": [1440, 1226], "ext-create-issue-inspect.webp": [1440, 1226], "ext-css-overview.webp": [1440, 1226],
+  "ext-css-unit-converter.webp": [1440, 1226], "ext-dashboard.webp": [2880, 1800], "ext-export.webp": [1440, 1226], "ext-fail.webp": [1440, 1226],
+  "ext-home.webp": [2880, 1800], "ext-keyboard.webp": [1440, 1226], "ext-links.webp": [1440, 1226], "ext-overview.webp": [1440, 1226],
+  "ext-pass.webp": [1440, 1226], "ext-popup.webp": [2880, 1800], "ext-shot.webp": [1600, 1000], "ext-spell-check.webp": [1440, 1226],
+  "ext-structure.webp": [1440, 1226], "ext-v1-bookmarklets.webp": [2880, 1800], "ext-v1-floating.webp": [2880, 1800],
+  "ext-v1-results.webp": [2880, 1800], "ext-v1-sidepanel.webp": [2880, 1800], "ext-validate.webp": [1440, 900], "fb-fold-brands.webp": [1200, 750],
+  "fb-fold-collaborate.webp": [1200, 750], "fb-fold-creators.webp": [1200, 750], "fb-fold-gallery.webp": [1200, 750],
+  "fb-fold-gossip.webp": [1200, 750], "fb-fold-hero.webp": [1200, 750], "fb-fold-product.webp": [1200, 750], "fb-fold-stories.webp": [1200, 750],
+  "fb-fold-viewfinder.webp": [1200, 750], "fuzzybox-cover.webp": [1586, 992], "fuzzybox-shot.webp": [1600, 1000], "lens-annotate.webp": [800, 1360],
+  "lens-contrast.webp": [800, 1360], "lens-cover.webp": [1586, 992], "lens-dark-results.webp": [800, 1360],
+  "lens-dark-screenreader.webp": [800, 1360], "lens-guide.webp": [800, 1178], "lens-lifecycle.webp": [3200, 840], "lens-results.webp": [800, 1360],
+  "lens-screenreader.webp": [800, 1360], "lens-settings.webp": [800, 756], "lens-shot.webp": [1600, 1000], "lens-start.webp": [800, 1360],
+  "lens-structure.webp": [3200, 2000], "lens-vision.webp": [800, 1360], "si-astro.webp": [600, 1300], "si-home.webp": [600, 1300],
+  "si-match.webp": [600, 1300], "si-profile.webp": [600, 1300], "si-soul.webp": [600, 1300], "si-w5.webp": [600, 1300], "si-w6.webp": [600, 1300],
+  "sitare-cover.webp": [1586, 992], "sitare-shot.webp": [1600, 1000]
+ }
 };

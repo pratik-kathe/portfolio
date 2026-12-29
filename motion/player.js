@@ -223,7 +223,7 @@
       for (const r of n.rx) if (r.t === 'AFTER_TIMEOUT') { const gen = el._gen || 0; this.later(() => { if ((el._gen || 0) === gen && el.isConnected) this.run(r.a, el); }, (r.to || 0) * 1000, el); }
     }
     later(f, ms, owner) { const t = setTimeout(() => { this.timers.delete(t); if (this.paused) { this._pausedQ = this._pausedQ || []; this._pausedQ.push(f); return; } f(); }, Math.max(ms, 16)); this.timers.add(t); return t; }
-    clearTimers() { this.timers.forEach(t => clearTimeout(t)); this.timers.clear(); }
+    clearTimers() { this.timers.forEach(t => clearTimeout(t)); this.timers.clear(); this._pausedQ = []; } // steps waiting for a paused scene go with it
     finishAll() { this.anims.forEach(a => { try { a.finish(); } catch (e) { } }); this.anims = []; }
 
     // ----- triggers -----

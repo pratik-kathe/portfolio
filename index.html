@@ -28,10 +28,12 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Pratik Kathe","jobTitle":"Senior Product Designer","url":"https://pratik-kathe.github.io/portfolio/","email":"kathepratik29@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Mumbai","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/pratik-kathe"],"knowsAbout":["Product design","Design Systems","Accessibility","WCAG 2.2","SaaS","Motion design","Prototyping"]}
 </script>
+<script>/* Motion follows the system setting until the visitor picks one with the pause button (joyride.js, setMotion). */
+(function(){var s;try{s=localStorage.getItem('pr-motion')}catch(e){}document.documentElement.classList.add(s==='off'||(s!=='on'&&matchMedia('(prefers-reduced-motion:reduce)').matches)?'still':'moving')})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@500;700&family=Caveat:wght@500;700&display=swap">
-<link rel="stylesheet" href="assets/css/joyride.css?v=202612291600">
+<link rel="stylesheet" href="assets/css/joyride.css?v=202612292130">
 </head>
 <body>
 <a class="skip" href="#pits">Skip to case studies</a>
@@ -54,6 +56,8 @@
   <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></g></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></g></symbol>
   <symbol id="i-horn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10v4h3l7 5V5L6 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></g></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M8 5l11 7-11 7z"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></symbol>
   <symbol id="i-img" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></g></symbol>
   <symbol id="i-edit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></g></symbol>
@@ -73,8 +77,8 @@
 <header class="top">
   <a class="plate" id="plate" href="#ignition" data-go="#ignition"><span class="eu" aria-hidden="true">IN</span><b id="plateTxt">PRATIK KATHE</b><span class="sr">, back to the start</span></a>
   <div class="top-r">
-    <a class="talk hire" href="#finish" data-go="#finish"><i></i><span>Open to <span class="wide">new </span>roles</span></a>
-    <a class="talk" id="resumeTop" href="Pratik-Kathe-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a class="talk hire" href="#finish" data-go="#finish"><i aria-hidden="true"></i><span>Open to <span class="wide">new </span>roles</span></a>
+    <a class="talk" id="resumeTop" href="Pratik-Kathe-Resume.pdf" target="_blank" rel="noopener">Resume<span class="sr"> (PDF, opens in a new tab)</span></a>
   </div>
 </header>
 
@@ -86,7 +90,7 @@
   <svg id="carsvg" aria-hidden="true"></svg></div>
   <div id="gantries" aria-hidden="true"></div>
 
-  <section class="ch hero" id="ignition" data-side="L" data-ch="0" aria-label="Intro">
+  <section class="ch hero" id="ignition" data-side="L" data-ch="0" tabindex="-1" aria-label="Intro">
     <div class="sun" aria-hidden="true"></div>
     <div class="skyline" aria-hidden="true"><svg id="skyline" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice"></svg></div>
     <div class="ch-in">
@@ -98,8 +102,8 @@
         </h1>
         <p class="sub">I'm Pratik Kathe, a senior product designer in Mumbai. I find the bumps that stop people using a product, including the ones only some people hit, and pave them over. 4.10+ years in SaaS, Design Systems and WCAG 2.2 AA/AAA accessibility.</p>
         <div class="ctas">
-          <a class="btn y" href="#pits" data-go="#pits">See case studies <svg><use href="#i-arrow"/></svg></a>
-          <button class="btn g" id="igniteBtn" type="button"><svg class="key"><use href="#i-key"/></svg><span id="igniteLbl">Start the engine</span></button>
+          <a class="btn y" href="#pits" data-go="#pits">See case studies <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <button class="btn g" id="igniteBtn" type="button"><svg class="key" aria-hidden="true"><use href="#i-key"/></svg><span id="igniteLbl">Start the engine</span></button>
         </div>
         <div class="drive-hint"><span class="hint"><svg class="dn" aria-hidden="true"><use href="#i-down"/></svg>Scroll to drive</span><span class="hint"><svg aria-hidden="true"><use href="#i-horn"/></svg>Tap the red car to honk</span><span class="hint"><svg aria-hidden="true"><use href="#i-star"/></svg><span><b id="heroFound">0</b>/9 things found</span></span></div>
       </div>
@@ -120,19 +124,21 @@
             <span class="sk">Toll plaza · Lane 3</span>
             <h3>Pay the toll, see the work</h3>
             <p>The case studies are open to everyone. The barrier is just for fun.</p>
-            <div class="row"><button class="pill" id="tollBtn" type="button">Tap your toll tag</button><span class="led" id="tollLed">TOLL · TAP TAG</span></div>
+            <div class="row"><button class="pill" id="tollBtn" type="button">Tap your toll tag</button><span class="led" id="tollLed" role="status">TOLL · TAP TAG</span></div>
           </div>
         </div>
         <div class="cs-head">
           <div class="filters" id="filters" role="group" aria-label="Filter case studies by industry"></div>
         </div>
-        <div class="cards" id="cards" aria-live="polite"></div>
+        <p class="sr" id="cardsN" role="status"></p>
+        <ul class="cards" id="cards" role="list"></ul>
+        <noscript><p class="lede">The case studies need JavaScript to open. My <a href="Pratik-Kathe-Resume.pdf">resume</a> and <a href="mailto:kathepratik29@gmail.com">email</a> work without it.</p></noscript>
       </div>
       <div class="lane"></div>
     </div>
   </section>
 
-  <section class="ch" id="origins" data-side="R" data-ch="2">
+  <section class="ch" id="origins" data-side="R" data-ch="2" tabindex="-1" aria-label="Origins">
     <div class="ch-in">
       <div class="content">
         <span class="msign">EXIT 02 · <b>ORIGINS</b></span>
@@ -140,7 +146,7 @@
         <h2 class="h2 rv">It started under the <em>bonnet.</em></h2>
         <p class="scrub" id="scrub">I studied mechanical engineering first, then information technology. Somewhere between engines and code I got more curious about the people using the machine than the machine itself. Why do some controls feel obvious while others shut people out? A design bootcamp in 2021 turned that question into my job.</p>
         <figure class="sketch" id="sketch" style="margin-inline:0">
-          <svg viewBox="0 0 400 160" aria-label="A pencil sketch of a car">
+          <svg viewBox="0 0 400 160" role="img" aria-label="A pencil sketch of a car">
             <path pathLength="1" d="M24 114L24 98Q26 90 40 88L112 80L150 56Q176 42 226 44Q262 46 292 62L326 80Q372 86 380 100L380 114L332 114A28 28 0 0 0 276 114L126 114A28 28 0 0 0 70 114Z"/>
             <path pathLength="1" d="M128 80L156 60Q178 50 214 50L220 80ZM232 80L228 52Q258 54 282 70L292 80Z"/>
             <circle pathLength="1" cx="98" cy="114" r="21"/><circle pathLength="1" cx="304" cy="114" r="21"/>
@@ -150,9 +156,9 @@
           </svg>
           <figcaption class="cap">diploma days, more chassis than checkout <small>(no doors, no problem)</small></figcaption>
         </figure>
-        <div class="licence rv" aria-label="Designer's licence card">
+        <div class="licence rv" role="group" aria-label="Designer's licence card">
           <div class="hd"><b>Designer's licence</b><span>CLASS · SENIOR</span></div>
-          <img src="assets/img/portrait.jpg" alt="Portrait of Pratik Kathe, smiling, adjusting his tie">
+          <img src="assets/img/portrait.webp" width="120" height="150" loading="lazy" decoding="async" alt="Portrait of Pratik Kathe, smiling, adjusting his tie">
           <dl>
             <div class="full"><dt>NAME</dt><dd>Pratik Kathe</dd></div>
             <div><dt>BASED IN</dt><dd>Mumbai, India</dd></div>
@@ -163,8 +169,8 @@
           <div class="sig">Pratik Kathe<small>VALID GLOBALLY</small></div>
         </div>
         <div class="logbook rv">
-          <div class="hd"><span>TRIP LOG</span><span>4.10+ YEARS</span></div>
-          <ol>
+          <div class="hd"><h3>TRIP LOG</h3><span>4.10+ YEARS</span></div>
+          <ol role="list">
             <li><span class="when">JAN 2024 — NOW</span><div><b>UI/UX &amp; Product Designer</b><span class="o">BarrierBreak · Mumbai · Hybrid</span></div></li>
             <li><span class="when">APR 2023 — JAN 2024</span><div><b>UI/UX Designer</b><span class="o">CLXNS Technologies · Mumbai</span></div></li>
             <li><span class="when">AUG 2021 — AUG 2022</span><div><b>UI/UX Designer</b><span class="o">Sankey Solutions · Mumbai · Remote</span></div></li>
@@ -181,7 +187,7 @@
             <span class="sk">Roadside stop · Tea stall</span>
             <h3>Every idea starts with chai</h3>
             <p>Every good idea deserves a chai break. Pour one before the next exit.</p>
-            <div class="row"><button class="pill" id="chaiBtn" type="button">Pour a cutting chai</button><span class="meter">CHAI POURED <b id="chaiN">0</b></span></div>
+            <div class="row"><button class="pill" id="chaiBtn" type="button">Pour a cutting chai</button><span class="meter" role="status">CHAI POURED <b id="chaiN">0</b></span></div>
           </div>
         </div>
       </div>
@@ -189,7 +195,7 @@
     </div>
   </section>
 
-  <section class="ch" id="route" data-side="L" data-ch="3">
+  <section class="ch" id="route" data-side="L" data-ch="3" tabindex="-1" aria-label="The route">
     <div class="ch-in">
       <div class="content">
         <span class="msign">EXIT 03 · <b>THE ROUTE</b></span>
@@ -198,19 +204,19 @@
         <p class="lede rv">My route from a fuzzy idea to something people use every day. The directions light up as you drive past.</p>
         <div class="nav-card rv" id="navCard">
           <div class="hd"><span>ROUTE · 6 TURNS</span><span>ETA <b>~6 WEEKS</b></span></div>
-          <div id="turns"></div>
+          <ol id="turns" role="list"></ol>
         </div>
         <div class="stop works rv">
           <div>
             <span class="sk">Road works ahead</span>
             <h3>Clear the lane</h3>
-            <p>Every project has blockers. Drag the three cones onto the grass so traffic can pass. <span class="meter">CONES CLEARED <b id="coneN">0</b>/3</span></p>
+            <p>Every project has blockers. Drag or tap the three cones onto the grass so traffic can pass. <span class="meter" role="status">CONES CLEARED <b id="coneN">0</b>/3</span></p>
           </div>
           <div class="lanebox" id="lanebox">
             <span class="lbl">GRASS VERGE</span>
-            <button type="button" class="cone" style="left:18%;top:96px" aria-label="Traffic cone 1. Drag it, or use arrow keys to move it"><svg viewBox="0 0 44 52"><path d="M22 2L36 46H8Z" fill="#FF7A1A"/><path d="M15.6 22H28.4L30.9 30H13.1Z" fill="#F7F4EC"/><rect x="2" y="44" width="40" height="7" rx="2" fill="#D9560F"/></svg></button>
-            <button type="button" class="cone" style="left:46%;top:100px" aria-label="Traffic cone 2. Drag it, or use arrow keys to move it"><svg viewBox="0 0 44 52"><path d="M22 2L36 46H8Z" fill="#FF7A1A"/><path d="M15.6 22H28.4L30.9 30H13.1Z" fill="#F7F4EC"/><rect x="2" y="44" width="40" height="7" rx="2" fill="#D9560F"/></svg></button>
-            <button type="button" class="cone" style="left:72%;top:94px" aria-label="Traffic cone 3. Drag it, or use arrow keys to move it"><svg viewBox="0 0 44 52"><path d="M22 2L36 46H8Z" fill="#FF7A1A"/><path d="M15.6 22H28.4L30.9 30H13.1Z" fill="#F7F4EC"/><rect x="2" y="44" width="40" height="7" rx="2" fill="#D9560F"/></svg></button>
+            <button type="button" class="cone" style="left:18%;top:96px" aria-label="Traffic cone 1, on the road"><svg aria-hidden="true" viewBox="0 0 44 52"><path d="M22 2L36 46H8Z" fill="#FF7A1A"/><path d="M15.6 22H28.4L30.9 30H13.1Z" fill="#F7F4EC"/><rect x="2" y="44" width="40" height="7" rx="2" fill="#D9560F"/></svg></button>
+            <button type="button" class="cone" style="left:46%;top:100px" aria-label="Traffic cone 2, on the road"><svg aria-hidden="true" viewBox="0 0 44 52"><path d="M22 2L36 46H8Z" fill="#FF7A1A"/><path d="M15.6 22H28.4L30.9 30H13.1Z" fill="#F7F4EC"/><rect x="2" y="44" width="40" height="7" rx="2" fill="#D9560F"/></svg></button>
+            <button type="button" class="cone" style="left:72%;top:94px" aria-label="Traffic cone 3, on the road"><svg aria-hidden="true" viewBox="0 0 44 52"><path d="M22 2L36 46H8Z" fill="#FF7A1A"/><path d="M15.6 22H28.4L30.9 30H13.1Z" fill="#F7F4EC"/><rect x="2" y="44" width="40" height="7" rx="2" fill="#D9560F"/></svg></button>
             <svg class="minicar" viewBox="0 0 240 96" aria-hidden="true"><use href="#i-sedan"/></svg>
           </div>
         </div>
@@ -219,20 +225,20 @@
     </div>
   </section>
 
-  <section class="ch" id="hood" data-side="R" data-ch="4">
+  <section class="ch" id="hood" data-side="R" data-ch="4" tabindex="-1" aria-label="Under the hood">
     <div class="ch-in">
       <div class="content">
         <span class="msign">EXIT 04 · <b>UNDER THE HOOD</b></span>
         <span class="kicker rv">My toolkit</span>
         <h2 class="h2 rv">Under <em>the hood.</em></h2>
         <p class="lede rv">The tools I reach for, hung where I can grab them. Hover or tap a tag to give it a nudge.</p>
-        <div class="peg rv"><div class="tags" id="tags"></div><div class="readout" id="readout">Pick a tool to read its label.</div></div>
+        <div class="peg rv"><ul class="tags" id="tags" role="list"></ul><div class="readout" id="readout" aria-hidden="true">Pick a tool to read its label.</div></div>
       </div>
       <div class="lane"></div>
     </div>
   </section>
 
-  <section class="ch" id="dash" data-side="L" data-ch="5">
+  <section class="ch" id="dash" data-side="L" data-ch="5" tabindex="-1" aria-label="Dashboard">
     <div class="ch-in">
       <div class="content">
         <span class="msign">EXIT 05 · <b>DASHBOARD</b></span>
@@ -246,9 +252,9 @@
             <div>
               <span class="sk">Fuel stop · Curiosity</span>
               <h3>Top up the curiosity tank</h3>
-              <p>Press and hold the nozzle until the tank is full.</p>
-              <div class="tank"><span class="bar"><i id="pumpBar" style="transform:scaleX(.32)"></i></span><span class="ef">F</span></div>
-              <div class="row"><button class="pill" id="pumpBtn" type="button">Hold to refuel</button><span class="meter">TANK <b id="pumpPct">32%</b></span></div>
+              <p>Press and hold the nozzle until the tank is full, or tap it a few times.</p>
+              <div class="tank" aria-hidden="true"><span class="bar"><i id="pumpBar" style="transform:scaleX(.32)"></i></span><span class="ef">F</span></div>
+              <div class="row"><button class="pill" id="pumpBtn" type="button">Hold or tap to refuel</button><span class="meter">TANK <b id="pumpPct">32%</b></span></div>
             </div>
           </div>
         </div>
@@ -257,7 +263,7 @@
     </div>
   </section>
 
-  <section class="ch" id="mirror" data-side="R" data-ch="6">
+  <section class="ch" id="mirror" data-side="R" data-ch="6" tabindex="-1" aria-label="Rear-view">
     <div class="ch-in">
       <div class="content">
         <span class="msign">EXIT 06 · <b>REAR-VIEW</b></span>
@@ -278,8 +284,8 @@
             <p>Every Indian road trip has one. She has been resting here all day. Say hello.</p>
           </div>
           <div class="field">
-            <button type="button" class="cowbtn" id="cowBtn" aria-label="Say hello to the cow"><svg viewBox="0 0 150 86"><g class="legs" fill="#E2DBCB"><rect x="34" y="56" width="8" height="26" rx="3"/><rect x="48" y="58" width="8" height="24" rx="3"/><rect x="84" y="58" width="8" height="24" rx="3"/><rect x="98" y="56" width="8" height="26" rx="3"/></g><path d="M30 40Q20 32 16 48" stroke="#E2DBCB" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="16" cy="50" r="3" fill="#1A1E28"/><ellipse cx="68" cy="46" rx="42" ry="20" fill="#F3EFE6"/><path d="M44 32Q54 28 62 36Q58 48 46 46Z" fill="#1A1E28"/><path d="M80 48Q92 42 99 52Q88 62 80 58Z" fill="#1A1E28"/><ellipse cx="102" cy="32" rx="7" ry="3.5" fill="#E2DBCB"/><ellipse cx="116" cy="38" rx="15" ry="11" fill="#F3EFE6"/><ellipse cx="127" cy="43" rx="8" ry="6.5" fill="#E8A0A0"/><circle cx="125" cy="42" r="1.2" fill="#7A3B3B"/><circle cx="130" cy="42" r="1.2" fill="#7A3B3B"/><circle cx="114" cy="34" r="2" fill="#141821"/><path d="M108 28Q103 18 109 15M120 27Q122 17 128 15" stroke="#D7C9A8" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="110" cy="52" r="3.6" fill="#F5C842"/></svg></button>
-            <span class="say" id="cowSay" aria-hidden="true">Mooo!</span>
+            <button type="button" class="cowbtn" id="cowBtn" aria-label="Say hello to the cow"><svg aria-hidden="true" viewBox="0 0 150 86"><g class="legs" fill="#E2DBCB"><rect x="34" y="56" width="8" height="26" rx="3"/><rect x="48" y="58" width="8" height="24" rx="3"/><rect x="84" y="58" width="8" height="24" rx="3"/><rect x="98" y="56" width="8" height="26" rx="3"/></g><path d="M30 40Q20 32 16 48" stroke="#E2DBCB" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="16" cy="50" r="3" fill="#1A1E28"/><ellipse cx="68" cy="46" rx="42" ry="20" fill="#F3EFE6"/><path d="M44 32Q54 28 62 36Q58 48 46 46Z" fill="#1A1E28"/><path d="M80 48Q92 42 99 52Q88 62 80 58Z" fill="#1A1E28"/><ellipse cx="102" cy="32" rx="7" ry="3.5" fill="#E2DBCB"/><ellipse cx="116" cy="38" rx="15" ry="11" fill="#F3EFE6"/><ellipse cx="127" cy="43" rx="8" ry="6.5" fill="#E8A0A0"/><circle cx="125" cy="42" r="1.2" fill="#7A3B3B"/><circle cx="130" cy="42" r="1.2" fill="#7A3B3B"/><circle cx="114" cy="34" r="2" fill="#141821"/><path d="M108 28Q103 18 109 15M120 27Q122 17 128 15" stroke="#D7C9A8" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="110" cy="52" r="3.6" fill="#F5C842"/></svg></button>
+            <span class="say" id="cowSay" role="status"></span>
           </div>
         </div>
       </div>
@@ -287,14 +293,14 @@
     </div>
   </section>
 
-  <section class="ch finish" id="finish" data-side="L" data-ch="7">
+  <section class="ch finish" id="finish" data-side="L" data-ch="7" tabindex="-1" aria-label="Destination">
     <div class="ch-in">
       <div class="content">
         <span class="msign">FINISH · <b>DESTINATION</b></span>
         <span class="kicker rv">Destination</span>
         <h2 class="h2 rv">Got a product full of <em>speed bumps?</em></h2>
         <p class="lede rv">I'm open to Senior Product Designer and UI/UX roles, globally. Questions about a decision in my work? Email is the fastest way to reach me, and I'm happy to talk through the reasoning.</p>
-        <div class="lplate rv"><span class="eu">IN</span><a class="em" id="emailTxt"></a><button type="button" id="copyBtn">COPY</button></div>
+        <div class="lplate rv"><span class="eu" aria-hidden="true">IN</span><a class="em" id="emailTxt" href="mailto:kathepratik29@gmail.com">kathepratik29<wbr>@gmail.com</a><button type="button" id="copyBtn"><span id="copyLbl">COPY</span><span class="sr"> email address</span></button></div>
         <div class="fobs rv" id="fobs"></div>
         <div class="trip rv"><div><b id="tTime">00:00</b><span>Trip time</span></div><div><b id="tDist">0.0 km</b><span>Distance</span></div><div><b id="tFound">0/9</b><span>Things found</span></div></div>
       </div>
@@ -302,25 +308,27 @@
     </div>
   </section>
   <div id="props"></div>
-  <footer><span>© 2026 Pratik Kathe, Mumbai. Designed and built for the open road. Psst: try typing “vroom”.</span><a href="#ignition" data-go="#ignition">Back to the start ↑</a></footer>
 </main>
+<footer><span>© 2026 Pratik Kathe, Mumbai. Designed and built for the open road. Psst: try typing “vroom”.</span><a href="#ignition" data-go="#ignition">Back to the start <span aria-hidden="true">↑</span></a></footer>
 
-<nav class="hud" aria-label="Trip">
+<section class="hud" aria-label="Trip">
   <div class="gauge" id="gauge" title="Speedometer"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 78A40 40 0 1 1 78 78" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="6" stroke-linecap="round"/><path id="spdArc" d="M22 78A40 40 0 1 1 78 78" fill="none" stroke="#F5C842" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/><line id="needle" x1="50" y1="50" x2="50" y2="18" stroke="#FF4D3D" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="#F3EFE6"/></svg><b id="spd">0</b><small>KM/H</small></div>
   <div class="odo"><span class="lab" id="hudLab">START · IGNITION</span><span class="km"><b id="odo">000.0</b><span>km</span></span><span class="prog"><i id="hudBar"></i></span></div>
-  <button class="hbtn" id="hornBtn" aria-label="Honk the horn"><svg><use href="#i-horn"/></svg></button>
-  <button class="hbtn" id="engineBtn" aria-pressed="false" aria-label="Engine sound"><svg><use href="#i-engine"/></svg></button>
-  <button class="hbtn" id="findBtn" aria-expanded="false" aria-label="Things found along the road"><svg><use href="#i-star"/></svg><span class="n" id="findN">0</span></button>
-  <button class="hbtn" id="routeBtn" aria-expanded="false" aria-label="Route menu"><svg><use href="#i-route"/></svg></button>
-</nav>
-<div class="gps" id="gps" role="group" aria-label="Jump to an exit"><h4>JUMP TO AN EXIT</h4><div id="gpsList"></div></div>
-<div class="finds" id="finds"><h4>THINGS FOUND ALONG THE ROAD</h4><p class="sub" id="findSub">9 surprises are hidden on this drive.</p><ul id="findList"></ul></div>
-<div class="ach" id="ach" role="status"><span class="st"><svg><use href="#i-star"/></svg></span><span><small id="achK">FOUND 1/9</small><b id="achT"></b></span></div>
+  <button class="hbtn" id="hornBtn" type="button" title="Honk the horn"><svg aria-hidden="true"><use href="#i-horn"/></svg><span class="sr">Honk the horn</span></button>
+  <button class="hbtn" id="engineBtn" type="button" aria-pressed="false" title="Engine sound"><svg aria-hidden="true"><use href="#i-engine"/></svg><span class="sr">Engine sound</span></button>
+  <button class="hbtn mot" type="button" title="Pause motion" data-mot><svg aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">Pause motion</span></button>
+  <button class="hbtn" id="findBtn" type="button" aria-expanded="false" aria-controls="finds" title="Things found"><svg aria-hidden="true"><use href="#i-star"/></svg><span class="n" id="findN">0</span></button>
+  <button class="hbtn" id="routeBtn" type="button" aria-expanded="false" aria-controls="gps" title="Route menu"><svg aria-hidden="true"><use href="#i-route"/></svg><span class="sr">Route menu</span></button>
+</section>
+<nav class="gps" id="gps" aria-labelledby="gpsH" data-lenis-prevent><h2 id="gpsH">Jump to an exit</h2><ul id="gpsList" role="list"></ul><button class="mrow" type="button" data-mot><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause motion</span></button></nav>
+<section class="finds" id="finds" tabindex="0" aria-labelledby="findsH" data-lenis-prevent><h2 id="findsH">Things found along the road</h2><p class="sub" id="findSub">9 surprises are hidden on this drive.</p><ul id="findList" role="list"></ul></section>
+<div class="ach" id="ach" role="status"><span class="st"><svg aria-hidden="true"><use href="#i-star"/></svg></span><span><small id="achK"></small><b id="achT"></b></span></div>
 
 <div class="cs" id="cs" role="dialog" aria-modal="true" aria-label="Case study" aria-hidden="true" data-lenis-prevent>
   <div class="cs-bar">
-    <button class="back" id="csBack" type="button"><svg><use href="#i-arrow"/></svg><span>Back to the road</span></button>
+    <button class="back" id="csBack" type="button"><svg aria-hidden="true"><use href="#i-arrow"/></svg><span>Back<span class="wide"> to the road</span></span></button>
     <div class="minir" id="minir" aria-hidden="true"><svg viewBox="0 0 240 96"><use href="#i-sedan"/></svg></div>
+    <button class="back mot" id="csMot" type="button" data-mot hidden><svg aria-hidden="true"><use href="#i-pause"/></svg><span>Pause motion</span></button>
     <span class="ex" id="csExit">PIT 01 / 05</span>
   </div>
   <article class="cs-in" id="csIn"></article>
@@ -329,8 +337,8 @@
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/js/case-studies.js?v=202612291600"></script>
-<script src="assets/js/joyride.js?v=202612291600"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
+<script src="assets/js/case-studies.js?v=202612292130"></script>
+<script src="assets/js/joyride.js?v=202612292130"></script>
 </body>
 </html>

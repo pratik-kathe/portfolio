@@ -27,13 +27,13 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no backend.
 | Start | **Ignition** | Hero, "Start the engine" button with engine sound |
 | 01 | **Case Studies** | Filterable case study cards that open into full write-ups; toll plaza |
 | 02 | **Origins** | Background story, designer's licence card, trip log of roles and awards, chai stall |
-| 03 | **The Route** | How I work, as six turn-by-turn directions; road works with draggable cones |
+| 03 | **The Route** | How I work, as six turn-by-turn directions; road works with three cones to drag or tap clear |
 | 04 | **Under the Hood** | Toolkit tags on a pegboard |
 | 05 | **Dashboard** | Animated gauges for the headline numbers; fuel pump |
 | 06 | **Rear-view** | Life off the clock, a garage of three cars, and a cow with right of way |
 | Finish | **Destination** | Contact, LinkedIn and resume, plus trip stats |
 
-The HUD at the bottom shows speed, distance and the current exit, with buttons for the horn, engine sound, a route menu to jump between exits, and a list of the **9 hidden things** to find on the drive (honk, chai, cones, toll, fuel, cow, number plate, turbo mode and reaching the finish). Progress on those is saved in the visitor's browser.
+The HUD at the bottom shows speed, distance and the current exit, with buttons for the horn, engine sound, pausing all motion, a route menu to jump between exits, and a list of the **9 hidden things** to find on the drive (honk, chai, cones, toll, fuel, cow, number plate, turbo mode and reaching the finish). Progress on those is saved in the visitor's browser.
 
 ## Case studies
 
@@ -85,9 +85,9 @@ Add an object to `projects` in `assets/js/case-studies.js`. Projects appear in t
 | Type | Fields |
 | --- | --- |
 | `text` | `kicker`, `heading`, `body` (a blank line starts a new paragraph) |
-| `image` | `heading`, `body`, `src`, `caption`, `size`: `normal`, `full` or `panel` (a tall screen beside its text) |
+| `image` | `heading`, `body`, `src`, `alt` (what the screen shows, for people who can't see it), `caption`, `size`: `normal`, `full` or `panel` (a tall screen beside its text) |
 | `gallery` | `heading`, `items: [{src, alt}]`, `caption`, `cols` |
-| `beforeafter` | `heading`, `before`, `after`, `beforeLabel`, `afterLabel`, `caption` |
+| `beforeafter` | `heading`, `before`, `after`, `beforeLabel`, `afterLabel`, `beforeAlt`, `afterAlt`, `caption` |
 | `metrics` | `heading`, `items: [{value, label}]` |
 | `process` | `heading`, `steps: [{title, body}]` |
 | `quote` | `text`, `name`, `role` |
@@ -97,6 +97,8 @@ Add an object to `projects` in `assets/js/case-studies.js`. Projects appear in t
 | `video` | `heading`, `body`, `src` (mp4), `poster`, `caption`, `alt`, `size`: `full` or `panel`. Plays muted on a loop, paused for reduced motion |
 | `embed` | `heading`, `body`, `src` (a `motion/…` page or an https URL), `ratio`, `title`, `caption`, `size`: `full` or `panel` |
 | `motion` | `kicker`, `heading`, `body`, `part` (`fb-stage`, `fb-loops`, `fb-curves`, `fb-mobile`, `si-stage`, `si-moments`, `si-grammar`, `si-bento`), `caption`. A live prototype part from `motion/app.js` |
+
+Add the width and height of every new image to `sizes` at the end of the same file. The page uses them to keep the space free while the image loads, so nothing jumps.
 
 Card thumbnails follow the site's look: a dusk-to-night sky with stars, a road with yellow dashes, and the product UI centred in a thin grey frame with square corners. No text, 1600×1000 WebP, named `<id>-thumb.webp`.
 
@@ -124,14 +126,18 @@ GitHub Pages serves the `main` branch. Push to `main` and the live site updates 
 
 ## Accessibility and motion
 
-- Every interactive stop works with a keyboard: the cones move with arrow keys, the fuel pump fills while Space or Enter is held, and Escape closes overlays.
+- Every stop works with a keyboard and with a single tap. Cones can be dragged, moved with the arrow keys, or sent to the grass with a tap, Enter or Space. The fuel pump fills while held, or a little with each tap. Escape closes the menus and case studies and puts focus back where it was.
+- A **Pause motion** button stops everything that moves by itself. It is in the bar at the bottom, in the route menu, and at the top of the motion case studies. The choice is remembered. Without one, the site follows the visitor's system setting for reduced motion.
+- While motion is paused, the car follows the scroll directly and the live prototypes rest on a finished screen. Their own buttons still play them.
+- Case studies are real links, so they can be opened in a new tab, shared and closed with the browser's Back button.
 - Before/after comparisons use a native range input, so they work with keyboards and screen readers.
 - Decorative layers (road, sky, stars, car) are hidden from assistive technology.
-- With `prefers-reduced-motion: reduce`, smooth scrolling, animations and confetti are switched off and the car follows the scroll directly.
+- Windows high contrast mode, 400% zoom and phones held sideways have their own small adjustments at the end of `joyride.css`.
 
 ## Performance notes
 
 - The road is split into layers (`#lampsvg`, `#road`, `#trailsvg`, `#roadtop`, `#carsvg`) inside `#roadwrap`, so only the moving parts repaint. Keep them there.
+- The road is only redrawn when a chapter has really moved, and the car's path is calculated from the curves rather than read back from the browser.
 - Don't write CSS variables on `:root` per frame, and don't measure layout inside per-frame code. Measurements are cached and refreshed on resize.
 - Smooth scrolling uses [Lenis](https://github.com/darkroomengineering/lenis) from jsDelivr. Fonts come from Google Fonts.
 
