@@ -31,9 +31,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@500;700&family=Caveat:wght@500;700&display=swap">
-<link rel="stylesheet" href="assets/css/joyride.css?v=202610230334">
+<link rel="stylesheet" href="assets/css/joyride.css?v=202612291600">
 </head>
 <body>
+<a class="skip" href="#pits">Skip to case studies</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="7.5" cy="12" r="4.5"/><path d="M12 12h10M18 12v4M21 12v3"/></g></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -70,8 +71,11 @@
 <div class="speedfx" aria-hidden="true"></div>
 
 <header class="top">
-  <a class="plate" id="plate" href="#ignition" data-go="#ignition" aria-label="Back to the start"><span class="eu">IN</span><b id="plateTxt">PRATIK KATHE</b></a>
-  <a class="talk" href="#finish" data-go="#finish"><i></i><span>Open to new roles</span></a>
+  <a class="plate" id="plate" href="#ignition" data-go="#ignition"><span class="eu" aria-hidden="true">IN</span><b id="plateTxt">PRATIK KATHE</b><span class="sr">, back to the start</span></a>
+  <div class="top-r">
+    <a class="talk hire" href="#finish" data-go="#finish"><i></i><span>Open to <span class="wide">new </span>roles</span></a>
+    <a class="talk" id="resumeTop" href="Pratik-Kathe-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  </div>
 </header>
 
 <main id="main">
@@ -81,7 +85,6 @@
   <svg id="roadtop" class="rl" aria-hidden="true"></svg>
   <svg id="carsvg" aria-hidden="true"></svg></div>
   <div id="gantries" aria-hidden="true"></div>
-  <div id="props"></div>
 
   <section class="ch hero" id="ignition" data-side="L" data-ch="0" aria-label="Intro">
     <div class="sun" aria-hidden="true"></div>
@@ -95,8 +98,8 @@
         </h1>
         <p class="sub">I'm Pratik Kathe, a senior product designer in Mumbai. I find the bumps that stop people using a product, including the ones only some people hit, and pave them over. 4.10+ years in SaaS, Design Systems and WCAG 2.2 AA/AAA accessibility.</p>
         <div class="ctas">
-          <button class="btn y" id="igniteBtn"><svg class="key"><use href="#i-key"/></svg><span id="igniteLbl">Start the engine</span></button>
-          <a class="btn g" href="#pits" data-go="#pits">See case studies <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn y" href="#pits" data-go="#pits">See case studies <svg><use href="#i-arrow"/></svg></a>
+          <button class="btn g" id="igniteBtn" type="button"><svg class="key"><use href="#i-key"/></svg><span id="igniteLbl">Start the engine</span></button>
         </div>
         <div class="drive-hint"><span class="hint"><svg class="dn" aria-hidden="true"><use href="#i-down"/></svg>Scroll to drive</span><span class="hint"><svg aria-hidden="true"><use href="#i-horn"/></svg>Tap the red car to honk</span><span class="hint"><svg aria-hidden="true"><use href="#i-star"/></svg><span><b id="heroFound">0</b>/9 things found</span></span></div>
       </div>
@@ -104,10 +107,35 @@
     </div>
   </section>
 
-  <section class="ch" id="origins" data-side="L" data-ch="1">
+  <section class="ch" id="pits" data-side="L" data-ch="1" tabindex="-1" aria-label="Case studies">
     <div class="ch-in">
       <div class="content">
-        <span class="msign">EXIT 01 · <b>ORIGINS</b></span>
+        <span class="msign">EXIT 01 · <b>CASE STUDIES</b></span>
+        <span class="kicker rv">Selected work</span>
+        <h2 class="h2 rv">Pit stops that made things <em>faster.</em></h2>
+        <p class="lede rv">Four accessibility engagements: a platform rebuilt out of spreadsheets, a browser extension that reaches the pages a crawler can’t, a Figma plugin that catches issues before design sign-off, and the Design System that makes all three accessible by default. Plus two motion studies, a studio website cut like a film and an astrology app, where the Figma prototypes play live right in the case study. Each opens into the full story.</p>
+        <div class="stop toll rv" id="toll">
+          <div class="toll-art" aria-hidden="true"><svg viewBox="0 0 160 90"><rect x="8" y="24" width="44" height="58" rx="4" fill="#2B3347"/><rect x="4" y="14" width="52" height="11" rx="3" fill="#F5C842"/><rect x="14" y="33" width="32" height="20" rx="3" fill="#4CC9F0" opacity=".45"/><circle cx="30" cy="66" r="4" fill="#3DDC84"/><rect x="58" y="50" width="8" height="32" rx="2" fill="#7E8798"/><g class="arm"><rect x="62" y="47" width="94" height="8" rx="4" fill="#F3EFE6"/><rect x="78" y="47" width="10" height="8" fill="#FF4D3D"/><rect x="102" y="47" width="10" height="8" fill="#FF4D3D"/><rect x="126" y="47" width="10" height="8" fill="#FF4D3D"/></g><rect y="82" width="160" height="8" rx="2" fill="#262B36"/></svg></div>
+          <div>
+            <span class="sk">Toll plaza · Lane 3</span>
+            <h3>Pay the toll, see the work</h3>
+            <p>The case studies are open to everyone. The barrier is just for fun.</p>
+            <div class="row"><button class="pill" id="tollBtn" type="button">Tap your toll tag</button><span class="led" id="tollLed">TOLL · TAP TAG</span></div>
+          </div>
+        </div>
+        <div class="cs-head">
+          <div class="filters" id="filters" role="group" aria-label="Filter case studies by industry"></div>
+        </div>
+        <div class="cards" id="cards" aria-live="polite"></div>
+      </div>
+      <div class="lane"></div>
+    </div>
+  </section>
+
+  <section class="ch" id="origins" data-side="R" data-ch="2">
+    <div class="ch-in">
+      <div class="content">
+        <span class="msign">EXIT 02 · <b>ORIGINS</b></span>
         <span class="kicker rv">Where it started</span>
         <h2 class="h2 rv">It started under the <em>bonnet.</em></h2>
         <p class="scrub" id="scrub">I studied mechanical engineering first, then information technology. Somewhere between engines and code I got more curious about the people using the machine than the machine itself. Why do some controls feel obvious while others shut people out? A design bootcamp in 2021 turned that question into my job.</p>
@@ -161,10 +189,10 @@
     </div>
   </section>
 
-  <section class="ch" id="route" data-side="R" data-ch="2">
+  <section class="ch" id="route" data-side="L" data-ch="3">
     <div class="ch-in">
       <div class="content">
-        <span class="msign">EXIT 02 · <b>THE ROUTE</b></span>
+        <span class="msign">EXIT 03 · <b>THE ROUTE</b></span>
         <span class="kicker rv">How I work</span>
         <h2 class="h2 rv">Every project, <em>turn by turn.</em></h2>
         <p class="lede rv">My route from a fuzzy idea to something people use every day. The directions light up as you drive past.</p>
@@ -186,31 +214,6 @@
             <svg class="minicar" viewBox="0 0 240 96" aria-hidden="true"><use href="#i-sedan"/></svg>
           </div>
         </div>
-      </div>
-      <div class="lane"></div>
-    </div>
-  </section>
-
-  <section class="ch" id="pits" data-side="L" data-ch="3">
-    <div class="ch-in">
-      <div class="content">
-        <span class="msign">EXIT 03 · <b>CASE STUDIES</b></span>
-        <span class="kicker rv">Selected work</span>
-        <h2 class="h2 rv">Pit stops that made things <em>faster.</em></h2>
-        <p class="lede rv">Four accessibility engagements: a platform rebuilt out of spreadsheets, a browser extension that reaches the pages a crawler can’t, a Figma plugin that catches issues before design sign-off, and the Design System that makes all three accessible by default. Plus two motion studies, a studio website cut like a film and an astrology app, where the Figma prototypes play live right in the case study. Each opens into the full story.</p>
-        <div class="stop toll rv" id="toll">
-          <div class="toll-art" aria-hidden="true"><svg viewBox="0 0 160 90"><rect x="8" y="24" width="44" height="58" rx="4" fill="#2B3347"/><rect x="4" y="14" width="52" height="11" rx="3" fill="#F5C842"/><rect x="14" y="33" width="32" height="20" rx="3" fill="#4CC9F0" opacity=".45"/><circle cx="30" cy="66" r="4" fill="#3DDC84"/><rect x="58" y="50" width="8" height="32" rx="2" fill="#7E8798"/><g class="arm"><rect x="62" y="47" width="94" height="8" rx="4" fill="#F3EFE6"/><rect x="78" y="47" width="10" height="8" fill="#FF4D3D"/><rect x="102" y="47" width="10" height="8" fill="#FF4D3D"/><rect x="126" y="47" width="10" height="8" fill="#FF4D3D"/></g><rect y="82" width="160" height="8" rx="2" fill="#262B36"/></svg></div>
-          <div>
-            <span class="sk">Toll plaza · Lane 3</span>
-            <h3>Pay the toll, see the work</h3>
-            <p>The case studies are open to everyone. The barrier is just for fun.</p>
-            <div class="row"><button class="pill" id="tollBtn" type="button">Tap your toll tag</button><span class="led" id="tollLed">TOLL · TAP TAG</span></div>
-          </div>
-        </div>
-        <div class="cs-head">
-          <div class="filters" id="filters" role="group" aria-label="Filter case studies by industry"></div>
-        </div>
-        <div class="cards" id="cards" aria-live="polite"></div>
       </div>
       <div class="lane"></div>
     </div>
@@ -291,13 +294,14 @@
         <span class="kicker rv">Destination</span>
         <h2 class="h2 rv">Got a product full of <em>speed bumps?</em></h2>
         <p class="lede rv">I'm open to Senior Product Designer and UI/UX roles, globally. Questions about a decision in my work? Email is the fastest way to reach me, and I'm happy to talk through the reasoning.</p>
-        <div class="lplate rv"><span class="eu">IN</span><span class="em" id="emailTxt"></span><button type="button" id="copyBtn">COPY</button></div>
+        <div class="lplate rv"><span class="eu">IN</span><a class="em" id="emailTxt"></a><button type="button" id="copyBtn">COPY</button></div>
         <div class="fobs rv" id="fobs"></div>
         <div class="trip rv"><div><b id="tTime">00:00</b><span>Trip time</span></div><div><b id="tDist">0.0 km</b><span>Distance</span></div><div><b id="tFound">0/9</b><span>Things found</span></div></div>
       </div>
       <div class="lane"></div>
     </div>
   </section>
+  <div id="props"></div>
   <footer><span>© 2026 Pratik Kathe, Mumbai. Designed and built for the open road. Psst: try typing “vroom”.</span><a href="#ignition" data-go="#ignition">Back to the start ↑</a></footer>
 </main>
 
@@ -309,11 +313,11 @@
   <button class="hbtn" id="findBtn" aria-expanded="false" aria-label="Things found along the road"><svg><use href="#i-star"/></svg><span class="n" id="findN">0</span></button>
   <button class="hbtn" id="routeBtn" aria-expanded="false" aria-label="Route menu"><svg><use href="#i-route"/></svg></button>
 </nav>
-<div class="gps" id="gps" role="menu"><h4>JUMP TO AN EXIT</h4><div id="gpsList"></div></div>
+<div class="gps" id="gps" role="group" aria-label="Jump to an exit"><h4>JUMP TO AN EXIT</h4><div id="gpsList"></div></div>
 <div class="finds" id="finds"><h4>THINGS FOUND ALONG THE ROAD</h4><p class="sub" id="findSub">9 surprises are hidden on this drive.</p><ul id="findList"></ul></div>
 <div class="ach" id="ach" role="status"><span class="st"><svg><use href="#i-star"/></svg></span><span><small id="achK">FOUND 1/9</small><b id="achT"></b></span></div>
 
-<div class="cs" id="cs" aria-hidden="true" data-lenis-prevent>
+<div class="cs" id="cs" role="dialog" aria-modal="true" aria-label="Case study" aria-hidden="true" data-lenis-prevent>
   <div class="cs-bar">
     <button class="back" id="csBack" type="button"><svg><use href="#i-arrow"/></svg><span>Back to the road</span></button>
     <div class="minir" id="minir" aria-hidden="true"><svg viewBox="0 0 240 96"><use href="#i-sedan"/></svg></div>
@@ -326,7 +330,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/js/case-studies.js?v=202610230355"></script>
-<script src="assets/js/joyride.js?v=202612291404"></script>
+<script src="assets/js/case-studies.js?v=202612291600"></script>
+<script src="assets/js/joyride.js?v=202612291600"></script>
 </body>
 </html>

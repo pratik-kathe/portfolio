@@ -5,9 +5,9 @@
 const CFG = { email:'kathepratik29@gmail.com', linkedin:'https://www.linkedin.com/in/pratik-kathe', resume:'Pratik-Kathe-Resume.pdf' };
 const CH = [
   {id:'ignition', exit:'START', name:'Ignition', sub:'Hello'},
-  {id:'origins', exit:'EXIT 01', name:'Origins', sub:'Where it started'},
-  {id:'route', exit:'EXIT 02', name:'The Route', sub:'How I work'},
-  {id:'pits', exit:'EXIT 03', name:'Case Studies', sub:'Selected work'},
+  {id:'pits', exit:'EXIT 01', name:'Case Studies', sub:'Selected work'},
+  {id:'origins', exit:'EXIT 02', name:'Origins', sub:'Where it started'},
+  {id:'route', exit:'EXIT 03', name:'The Route', sub:'How I work'},
   {id:'hood', exit:'EXIT 04', name:'Under the Hood', sub:'My toolkit'},
   {id:'dash', exit:'EXIT 05', name:'Dashboard', sub:'By the numbers'},
   {id:'mirror', exit:'EXIT 06', name:'Rear-view', sub:'Off the clock'},
@@ -23,14 +23,14 @@ const TURNS = [
   ['t-flag','ARRIVING','Ship it with the devs','Annotated specs, focus and error states, and launch-day chai.']
 ];
 const TOOLS = [
-  ['Figma','#8B5CF6','Fi','where almost everything starts.'],['Design System','#0E7490','Ds','tokens, components and documented states, built with the product.'],['Accessibility','#15803D','A11','WCAG 2.2 AA/AAA baked into components, not an audit at the end.'],['Interaction Design','#DB2777','Ix','flows, states and the small moments in between.'],
-  ['User Research','#B45309','Ur','watch someone do the job before designing the shortcut.'],['Branding','#C2410C','Br','identity, logos and the voice around them.'],['Photoshop','#0284C7','Ps','retouching and mockups.'],['Illustrator','#EA580C','Ai','icons, logos and illustration.'],
+  ['Figma','#7C3AED','Fi','where almost everything starts.'],['Design System','#0E7490','Ds','tokens, components and documented states, built with the product.'],['Accessibility','#15803D','A11','WCAG 2.2 AA/AAA baked into components, not an audit at the end.'],['Interaction Design','#DB2777','Ix','flows, states and the small moments in between.'],
+  ['User Research','#B45309','Ur','watch someone do the job before designing the shortcut.'],['Branding','#C2410C','Br','identity, logos and the voice around them.'],['Photoshop','#0369A1','Ps','retouching and mockups.'],['Illustrator','#B84E0A','Ai','icons, logos and illustration.'],
   ['Premiere Pro','#4338CA','Pr','case study and demo videos.'],['After Effects','#6D28D9','Ae','motion specs and launch videos.'],['HTML & CSS','#BE123C','Hc','enough to build what I design.'],['AI Assistants','#3F3F46','AI','synthesis, variants and first drafts. Judgement stays mine.']
 ];
 const GAUGES = [
   {n:'Years designing', max:10, v:4+10/12, label:'4.10', unit:'+ yrs', step:1, dec:1},
-  {n:'Screens shipped', max:6000, v:5000, unit:'+', step:1000},
-  {n:'Paying customers (Accessly)', max:2500, v:2000, unit:'+', step:500}
+  {n:'Screens shipped', max:400, v:300, unit:'+', step:100},
+  {n:'Paying customers (Accessly)', max:125, v:100, unit:'+', step:25}
 ];
 
 const CARS = [
@@ -228,7 +228,7 @@ $('#engineBtn').addEventListener('click', () => setIgnition(!ignited));
 
 /* ============ GPS menu ============ */
 const gps = $('#gps'), routeBtn = $('#routeBtn');
-$('#gpsList').innerHTML = CH.map((c,i) => `<button role="menuitem" data-i="${i}"><span class="e">${c.exit}</span><b>${c.name}</b><span>${i === 0 ? 'KM 0' : ''}</span></button>`).join('');
+$('#gpsList').innerHTML = CH.map((c,i) => `<button type="button" data-i="${i}"><span class="e">${c.exit}</span><b>${c.name}</b><span>${i === 0 ? 'KM 0' : ''}</span></button>`).join('');
 $$('#gpsList button').forEach(b => b.addEventListener('click', () => { gps.classList.remove('show'); routeBtn.setAttribute('aria-expanded','false'); go('#' + CH[+b.dataset.i].id); }));
 routeBtn.addEventListener('click', e => { e.stopPropagation(); const s = gps.classList.toggle('show'); routeBtn.setAttribute('aria-expanded', s); });
 document.addEventListener('click', e => { if (!e.target.closest('#gps,#routeBtn')){ gps.classList.remove('show'); routeBtn.setAttribute('aria-expanded','false'); } });
@@ -247,7 +247,7 @@ tickers.push(() => {
   if (!geo) measureGeo();
   const y = scrollY; if (y === gY) return; gY = y;
   const rt = geo.sT - y, rb = rt + geo.sH;
-  if (rb > -100 && rt < vh + 100){ const p = clamp((vh*.85 - rt) / (geo.sH + vh*.3), 0, 1), n = Math.round(p*words.length); if (n !== wN){ wN = n; words.forEach((w,i) => w.classList.toggle('on', i < n)); } }
+  if (rb > -100 && rt < vh + 100){ const p = clamp((vh*.95 - rt) / (geo.sH + vh*.05), 0, 1), n = Math.round(p*words.length); if (n !== wN){ wN = n; words.forEach((w,i) => w.classList.toggle('on', i < n)); } }
   const st = geo.kT - y, sb = st + geo.kH;
   if (sb > -100 && st < vh + 100){ const p = RM ? 1 : clamp((vh*.95 - st) / (vh*.75), 0, 1); skP.forEach((el,i) => setS(el, 'stroke-dashoffset', (1 - clamp(p*1.8 - i*.09, 0, 1)).toFixed(3))); }
 });
@@ -298,7 +298,8 @@ $('#garage').innerHTML = CARS.map((c,i) => { const wheel = x => `<g class="wheel
 $$('.car').forEach(el => io.observe(el));
 
 /* ============ FINISH ============ */
-$('#emailTxt').textContent = CFG.email;
+$('#emailTxt').textContent = CFG.email; $('#emailTxt').href = 'mailto:' + CFG.email; $('#resumeTop').href = CFG.resume;
+$('.skip').addEventListener('click', e => { e.preventDefault(); const t = $('#pits'); lenis ? lenis.scrollTo(t, {immediate:true}) : t.scrollIntoView(); t.focus({preventScroll:true}); });
 $('#copyBtn').addEventListener('click', async () => { try { await navigator.clipboard.writeText(CFG.email); toast('Email copied: ' + CFG.email); $('#copyBtn').textContent = 'COPIED'; setTimeout(() => $('#copyBtn').textContent = 'COPY', 1800); } catch(e){ const r = document.createRange(); r.selectNodeContents($('#emailTxt')); getSelection().removeAllRanges(); getSelection().addRange(r); toast('Select and copy: ' + CFG.email); } });
 const FOBS = [['LinkedIn','#i-in',CFG.linkedin],['Resume','#i-doc',CFG.resume]];
 $('#fobs').innerHTML = FOBS.map(f => `<a class="fob" href="${f[2] || '#'}" ${f[2] ? 'target="_blank" rel="noopener"' : 'data-soon'}><span class="bt"><svg><use href="${f[1]}"/></svg></span>${f[0]}</a>`).join('');
@@ -342,9 +343,9 @@ const SFX = {
 
 /* ============ discoveries ============ */
 const FINDS = [
-  ['honk','Honk the horn','Tap the red car on the road, or press H.'],
-  ['chai','Cutting chai break','There is a tea stall at Exit 01.'],
-  ['cones','Clear the road works','Something is blocking a lane at Exit 02.'],
+  ['honk','Honk the horn','Tap the red car on the road, or use the horn button.'],
+  ['chai','Cutting chai break','There is a tea stall at Exit 02.'],
+  ['cones','Clear the road works','Something is blocking a lane at Exit 03.'],
   ['toll','Pay the toll','The plaza is right before the work.'],
   ['fuel','Fill the tank','The dashboard has a fuel pump.'],
   ['cow','Meet the locals','Someone is resting near the rear-view.'],
@@ -460,7 +461,7 @@ let typed = '';
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape'){ if (openId) closeCase(); gps.classList.remove('show'); findsEl.classList.remove('show'); return; }
   if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,textarea,select,[contenteditable]')) return;
-  if (e.key.length === 1){ typed = (typed + e.key.toLowerCase()).slice(-5); if (typed === 'vroom') turbo(); if (e.key.toLowerCase() === 'h' && !openId) honk(); }
+  if (e.key.length === 1){ typed = (typed + e.key.toLowerCase()).slice(-5); if (typed === 'vroom') turbo(); }
 });
 
 /* ======================================================================
@@ -524,7 +525,7 @@ function secHTML(s){
     case 'decision': return `<section class="sec"><article class="dec"><h3>${esc(s.title)}</h3>${s.lead ? `<p class="lead">${esc(s.lead)}</p>` : ''}<dl>${[['Before',s.before],['Options',s.options],['The trade-off',s.tradeoff],['What I did',s.action],['Result',s.result]].filter(r => r[1]).map(r => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl></article></section>`;
     case 'link': return `<section class="sec"><div class="golink">${H}${paras(s.body)}<div class="golinks">${[[s.url, s.label, 'y'], [s.url2, s.label2, 'g']].filter(l => /^https:\/\//.test(l[0] || '')).map(l => `<a class="btn ${l[2]}" href="${esc(l[0])}" target="_blank" rel="noopener">${esc(l[1] || 'Open link')} <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>`).join('')}</div></div></section>`;
     case 'beforeafter': return `<section class="sec">${H}<div class="ba"><div class="a">${pic(s.after, s.afterLabel || 'After', '16/10')}</div><div class="b">${pic(s.before, s.beforeLabel || 'Before', '16/10')}</div><span class="tagb l">${esc(s.beforeLabel || 'Before')}</span><span class="tagb r">${esc(s.afterLabel || 'After')}</span><input type="range" min="0" max="100" value="50" aria-label="Drag to compare ${esc(s.beforeLabel || 'before')} and ${esc(s.afterLabel || 'after')}"><span class="hd"><i></i></span></div>${cap}</section>`;
-    case 'metrics': return `<section class="sec">${H}<div class="mets">${(s.items||[]).map(m => `<div class="met"><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join('')}</div></section>`;
+    case 'metrics': return `<section class="sec sec-mets" tabindex="-1" aria-label="Outcomes">${H}<div class="mets">${(s.items||[]).map(m => `<div class="met"><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join('')}</div></section>`;
     case 'process': return `<section class="sec">${H}<ol class="steps">${(s.steps||[]).map((st,k) => `<li><span class="sn">${pad(k+1)}</span><div><b>${esc(st.title)}</b><p>${esc(st.body)}</p></div></li>`).join('')}</ol></section>`;
     case 'video': { const sz = s.size === 'panel' ? 'panel' : 'full';
       const vid = s.src ? `<video src="${esc(src(s.src))}"${s.poster ? ` poster="${esc(src(s.poster))}"` : ''} ${RM ? '' : 'autoplay '}muted loop playsinline controls preload="metadata" aria-label="${esc(s.alt || s.caption || 'Project video')}"></video>` : pic('', 'Video');
@@ -555,10 +556,12 @@ function renderCase(id){
   const i = W.projects.findIndex(p => p.id === id); if (i < 0) return false;
   const p = W.projects[i], nx = W.projects[(i+1) % W.projects.length];
   const meta = [['Role',p.role],['Timeline',p.duration],['Team',p.team],['Platform',p.platform]].filter(m => m[1]);
-  csEl.style.setProperty('--pc', safeColor(p.color));
+  const outcomes = p.category !== 'Motion design' && (p.sections || []).some(s => s.type === 'metrics');
+  csEl.style.setProperty('--pc', safeColor(p.color)); csEl.setAttribute('aria-label', p.title);
   csIn.innerHTML = `<header class="cs-hero">
       <span class="kicker">${[`PIT ${pad(i+1)}`, p.category, p.year].filter(Boolean).map(esc).join(' · ')}</span>
       <h1>${esc(p.title)}</h1>${p.headline ? `<p class="cs-hl">${esc(p.headline)}</p>` : ''}<p class="cs-client">${esc(p.client)}</p>${p.summary ? `<p class="cs-sum">${esc(p.summary)}</p>` : ''}
+      ${outcomes ? `<button class="btn g sm jump" type="button" data-jump>Jump to outcomes <svg aria-hidden="true"><use href="#i-down"/></svg></button>` : ''}
       ${meta.length ? `<dl class="meta">${meta.map(m => `<div><dt>${m[0]}</dt><dd>${esc(m[1])}</dd></div>`).join('')}</dl>` : ''}
       <figure class="cs-cover">${pic(p.hero || p.cover, p.title + ' cover image', '16/9')}${p.metric?.value ? `<span class="badge"><b>${esc(p.metric.value)}</b>${esc(p.metric.label)}</span>` : ''}</figure>
     </header>
@@ -571,22 +574,39 @@ function renderCase(id){
   mountMotion();
   return true;
 }
+/* While a case study is open the rest of the page is inert, so Tab and screen readers stay inside it. */
+const behind = ['.skip','.top','#main','.hud','#gps','#finds'].map(q => $(q));
 function openCase(id){
   if (!renderCase(id)) return; const was = openId; openId = id;
   csEl.classList.add('show'); csEl.setAttribute('aria-hidden','false'); if (!was) document.documentElement.classList.add('cs-open');
+  behind.forEach(el => el.inert = true); gps.classList.remove('show'); findsEl.classList.remove('show');
   csEl.scrollTop = 0; updMini(); lenis && lenis.stop();
-  try { history.replaceState(null, '', '#case-' + id); } catch(e){}
+  /* Opening adds a history entry, so the browser's Back button closes the case study instead of leaving the site. */
+  try { const url = '#case-' + id;
+    if (!was && location.hash !== url){ history.scrollRestoration = 'manual'; history.pushState({cs:1}, '', url); }
+    else history.replaceState(history.state, '', url); } catch(e){}
   setTimeout(() => $('#csBack').focus({preventScroll:true}), 80);
 }
-function closeCase(){
+function hideCase(){
   if (!openId) return; openId = null; csIn.querySelectorAll('video').forEach(v => v.pause()); csIn.querySelectorAll('iframe').forEach(f => f.remove()); if (window.MOTION) window.MOTION.destroyAll(); csEl.classList.remove('show'); csEl.setAttribute('aria-hidden','true'); document.documentElement.classList.remove('cs-open');
-  lenis && lenis.start(); try { history.replaceState(null, '', '#pits'); } catch(e){}
+  behind.forEach(el => el.inert = false);
+  lenis && lenis.start();
   const c = lastCard && $(`.ccard[data-id="${CSS.escape(lastCard)}"]`); if (c) c.focus({preventScroll:true});
 }
+function closeCase(){
+  if (!openId) return; const pushed = history.state && history.state.cs;
+  hideCase();
+  try { pushed ? history.back() : history.replaceState(null, '', '#pits'); } catch(e){}
+}
+addEventListener('popstate', () => {
+  setTimeout(() => history.scrollRestoration = 'auto');
+  const m = /^#case-([a-z0-9-]+)$/.exec(location.hash);
+  if (!m) hideCase(); else if (m[1] !== openId) openCase(m[1]);
+});
 function updMini(){ const m = csEl.scrollHeight - csEl.clientHeight; $('#minir').style.setProperty('--p', m > 0 ? (csEl.scrollTop/m).toFixed(3) : 0); }
 csEl.addEventListener('scroll', updMini, {passive:true});
 $('#csBack').addEventListener('click', closeCase);
-csIn.addEventListener('click', e => { const n = e.target.closest('[data-next]'); if (n){ openCase(n.dataset.next); return; } if (e.target.closest('[data-all]')){ closeCase(); go('#pits'); } });
+csIn.addEventListener('click', e => { if (e.target.closest('[data-jump]')){ const t = csIn.querySelector('.sec-mets'); t.scrollIntoView(); t.focus({preventScroll:true}); return; } const n = e.target.closest('[data-next]'); if (n){ openCase(n.dataset.next); return; } if (e.target.closest('[data-all]')){ closeCase(); go('#pits'); } });
 csIn.addEventListener('input', e => { if (e.target.matches('.ba input')) e.target.closest('.ba').style.setProperty('--pos', e.target.value + '%'); });
 /* Annotation pins: pointing at a note lights its pin on the screenshot, and the other way round. */
 const pinLight = (e, on) => { const t = e.target.closest && e.target.closest('.pins li[data-n], .pin[data-n]'); if (!t) return; const sec = t.closest('.sec'); if (!sec) return;

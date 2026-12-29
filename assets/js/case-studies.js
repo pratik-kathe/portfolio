@@ -17,10 +17,10 @@ window.CASE_STUDIES = {
    "team": "CEO as product owner, 3 developers growing to 20",
    "platform": "Web SaaS (Free, Pro, Enterprise)",
    "color": "#F5C842",
-   "summary": "Testers spent 75% of their time reporting instead of testing, across two 30-column spreadsheets. I designed Accessly Internal, which documents a page in about 30 seconds, and its patterns became Accessly, a SaaS used by 100+ paying customers.",
+   "summary": "Testers spent 75% of their time reporting instead of testing, across two 30-column spreadsheets. I designed Accessly Internal, which documents a page’s auto-detected issues in about 30 seconds, and its patterns became Accessly, a SaaS used by 100+ paying customers.",
    "metric": {
     "value": "~30 sec",
-    "label": "to document a page (was ~3 hrs)"
+    "label": "to document a page’s auto-detected issues (was ~3 hrs)"
    },
    "lap": "100+ paying customers · 300+ screens, one designer",
    "cover": "assets/img/acs-shot.webp?v=2",
@@ -74,7 +74,7 @@ window.CASE_STUDIES = {
      "type": "list",
      "heading": "The project at a glance",
      "items": [
-      "Product: Accessly Internal for our audit team, which became Accessly, a client SaaS.",
+      "Product: Accessly Internal for our audit team, which became Accessly (public name: A11yNow), a client SaaS.",
       "Scope: a full 0 → 1 product. Two spreadsheets were replaced outright.",
       "Users: testers, QA and reviewers, managers and mentors, admins, and later, clients.",
       "Constraints: an accessibility company can't ship an inaccessible tool. 15+ fields per issue, including code. Years of Excel habits. One designer, 300+ screens."
@@ -380,7 +380,7 @@ window.CASE_STUDIES = {
     {
      "type": "link",
      "heading": "The product is live, and you can open it",
-     "body": "Accessly Internal became Accessly, the client SaaS built on the same patterns, live on the open web and used by paying customers. Every number above is measured on that shipped product, not on a prototype.",
+     "body": "Accessly Internal became Accessly, the client SaaS built on the same patterns, live on the open web and used by paying customers. The numbers above come from that shipped product, not from a prototype; the data-entry figure is the team’s own estimate.",
      "url": "https://www.barrierbreak.com/a11ynow/",
      "label": "Open the live Accessly dashboard"
     },
@@ -462,10 +462,10 @@ window.CASE_STUDIES = {
    "team": "CEO as product owner, 2 developers, 1 tester at launch",
    "platform": "Chrome, Edge, Firefox and Safari (inside DevTools)",
    "color": "#FF6B5A",
-   "summary": "Accessly’s crawler stopped at the login screen, so the pages clients actually sell from went untested. I designed Accessly Extension: it tests a page in 2–3 seconds from inside DevTools, works on logged-in pages, and sends every issue to Accessly in one click.",
+   "summary": "Accessly’s crawler stopped at the login screen, so the pages clients actually sell from went untested. I designed Accessly Extension: it runs the automated checks on a page in 2–3 seconds from inside DevTools, works on logged-in pages, and sends every issue to Accessly in one click.",
    "metric": {
     "value": "~3 sec",
-    "label": "to test a page (was ~3 hrs by hand)"
+    "label": "for an automated scan of a page (was ~3 hrs by hand)"
    },
    "lap": "1,000+ users · 1M+ scans · 200K+ issues exported",
    "cover": "assets/img/ext-shot.webp?v=2",
@@ -514,7 +514,7 @@ window.CASE_STUDIES = {
      "type": "list",
      "heading": "The project at a glance",
      "items": [
-      "Product: Accessly Extension, a browser extension (Free / Pro / Enterprise), with an internal build for our audit team.",
+      "Product: Accessly Extension (public name: A11yInspect), a browser extension (Free / Pro / Enterprise), with an internal build for our audit team.",
       "Scope: 0 → 1, then two improvement releases: a side panel in v1, a DevTools tab from v2, new test types in v3.",
       "Users: developers, QA and designers who need a page’s issues fast; our own testers through the internal build; Accessly customers, who export into their projects.",
       "Constraints: a narrow panel next to live code. Four browsers with different extension rules. Our own extension had to be accessible. Results had to match Accessly’s taxonomy exactly."
@@ -846,7 +846,7 @@ window.CASE_STUDIES = {
      "items": [
       {
        "value": "~3 sec",
-       "label": "to test a page, down from ~3 hrs by hand"
+       "label": "for an automated scan of a page; testing it by hand took ~3 hrs"
       },
       {
        "value": "1,000+",
@@ -954,7 +954,7 @@ window.CASE_STUDIES = {
      "body": "The extension finds issues on any page, logged in or not; Accessly manages them; and AI code fixes write the fix. The next step is to bring that fix back into the extension, so a developer sees a suggested correction in the same tab where they found the issue."
     }
    ],
-   "headline": "From 2–3 hours to 2–3 seconds per page — an accessibility extension that tests any page, logged in or not, from inside DevTools"
+   "headline": "From 2–3 hours by hand to a 2–3 second scan per page — an accessibility extension that tests any page, logged in or not, from inside DevTools"
   },
   {
    "id": "accessly-lens",
@@ -1574,12 +1574,13 @@ window.CASE_STUDIES = {
     },
     {
      "type": "metrics",
-     "heading": "What the library holds",
+     "heading": "What the library holds, and what it saved",
     "items": [
      {"value": "45", "label": "components, each on its own page"},
      {"value": "849", "label": "variants, including focus, error and disabled"},
      {"value": "154", "label": "icon components, swappable in any slot"},
-     {"value": "99.7%", "label": "of fills bound to colour variables (364 of 365 checked)"}
+     {"value": "99.7%", "label": "of fills bound to colour variables (364 of 365 checked)"},
+     {"value": "35–40%", "label": "less design-to-development handoff effort (team estimate)"}
     ]
     },
     {

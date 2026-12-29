@@ -25,9 +25,9 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no backend.
 | Exit | Chapter | What's there |
 | --- | --- | --- |
 | Start | **Ignition** | Hero, "Start the engine" button with engine sound |
-| 01 | **Origins** | Background story, designer's licence card, trip log of roles and awards, chai stall |
-| 02 | **The Route** | How I work, as six turn-by-turn directions; road works with draggable cones |
-| 03 | **Case Studies** | Filterable case study cards that open into full write-ups; toll plaza |
+| 01 | **Case Studies** | Filterable case study cards that open into full write-ups; toll plaza |
+| 02 | **Origins** | Background story, designer's licence card, trip log of roles and awards, chai stall |
+| 03 | **The Route** | How I work, as six turn-by-turn directions; road works with draggable cones |
 | 04 | **Under the Hood** | Toolkit tags on a pegboard |
 | 05 | **Dashboard** | Animated gauges for the headline numbers; fuel pump |
 | 06 | **Rear-view** | Life off the clock, a garage of three cars, and a cow with right of way |

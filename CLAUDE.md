@@ -4,7 +4,7 @@ Static site on GitHub Pages (`main` branch, served at https://pratik-kathe.githu
 No build step, no framework. Pushing to `main` publishes within a few minutes.
 
 ## Files
-- `index.html` — page markup: hero, chapters (Origins, Route, Case Studies, Under the Hood, Dashboard, Rear-view, Destination), HUD, case study overlay.
+- `index.html` — page markup: hero, chapters (Case Studies, Origins, Route, Under the Hood, Dashboard, Rear-view, Destination), HUD, case study overlay.
 - `assets/js/case-studies.js` — **all case study content** (`window.CASE_STUDIES.projects`, in display order).
 - `assets/js/joyride.js` — behaviour. The `CONFIG` block at the top holds contact links (`CFG`), chapters (`CH`), the Route turns (`TURNS`), the Under the Hood tags (`TOOLS`) and the Dashboard gauges (`GAUGES`). Milestone facts are in `MILES`; roadside discoveries in `FINDS`.
 - `assets/css/joyride.css` — styles. Colour/font tokens are on `:root` at the top. From 1100px wide the case study grid shows two small cards per row in the left column, clear of the road (`#pits .cards`); each card switches its own text layout by its width (`@container card`).
